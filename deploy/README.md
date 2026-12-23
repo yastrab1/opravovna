@@ -46,7 +46,7 @@ Schema migrations under `drizzle/` run once at startup. Existing initial schemas
 
 ## Export capacity
 
-Set `EXPORT_WORKERS` to 1–16; the live r2d2 stack uses 12. Each thread owns its native renderer and font registry. PDF rendering runs in parallel; one archive packs at a time, with up to three further jobs queued. Original PDF basenames and the root `/points.json` entry match the Arnold interchange contract. Annotations are flattened into the exported PDFs.
+Set `EXPORT_WORKERS` to 1–16; the live r2d2 stack uses 12. Each thread owns its native renderer and font registry. Threads start on demand and stop after five idle minutes to release their memory; the next export starts them again. PDF rendering runs in parallel; one archive packs at a time, with up to three further jobs queued. Original PDF basenames and the root `/points.json` entry match the Arnold interchange contract. Annotations are flattened into the exported PDFs.
 
 Native Skia renders embedded images and bundled fonts. External annotation image URLs are rejected before hydration. Unchanged PDFs skip canvas rendering. Temporary ZIPs expire after 30 minutes or a process restart; at most eight finished jobs are retained. Identical snapshots reuse an existing job. Status and downloads require the initiating account and current project access.
 
