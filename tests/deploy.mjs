@@ -39,10 +39,7 @@ const run = async (mode) => {
     stack + "/data/state.sqlite",
   ]);
   assert.equal(db.status, 0);
-  await writeFile(
-    stack + "/data/example.pdf",
-    "%PDF-synthetic-backup",
-  );
+  await writeFile(stack + "/data/example.pdf", "%PDF-synthetic-backup");
   if (mode === "missing-blob") {
     const setup = spawnSync("python3", [
       "-c",
@@ -72,10 +69,7 @@ const run = async (mode) => {
   child.stderr.on("data", (b) => (output += b));
   const status = await new Promise((r) => child.once("exit", r));
   if (mode === "success") assert.equal(status, 0, output);
-  const compose = await readFile(
-      stack + "/compose.yml",
-      "utf8",
-    ),
+  const compose = await readFile(stack + "/compose.yml", "utf8"),
     commands = (await readFile(stack + "/commands.jsonl", "utf8"))
       .trim()
       .split("\n")
